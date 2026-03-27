@@ -1,0 +1,59 @@
+Q1
+
+b. SalaryYearsExp.png
+c. test_Xpercent.csv, test_Xpercent.csv
+e. we get Positive Correlation mean as Years of Experience increase Salary increase.
+
+Q2
+Dataset 1 (Positive Correlation):
+Coverience:  11.353993917244734
+Positive linear Correlation b/w X1 and Y1.
+Dataset 2 (Negative Correlation):
+Coverience:  -8.786322012806464
+Negative linear Correlation b/w X2 and y2.
+
+PositiveCorr.png
+NegativeCorr.png
+
+Q3
+Dataset 1 (High Varience):
+Coverience:  2949.7239038433077
+Positive linear Correlation b/w X1 and Y1.
+Dataset 2 (Low Varience):
+Coverience:  3206.954610420813
+Positive linear Correlation b/w X1 and Y1.
+
+HighVar.png
+LowVar.png
+
+Q4
+Covarience:  1.7552214915957889
+Positive Correlation b/w X and Y.
+
+NonLinearCorr.png
+
+Q5
+FertCrop.png
+Population Data:
+Mean:  -5.303289602529691
+Median:  -7.696659867296813
+Standerd Deviation:  28.410027940996358
+Variance:  807.1296876081936
+
+Sample Data:
+Sample Mean:  19.994514963959073
+Sample Median:  12.798662844348911
+Sample Std:  18.717766540602174
+Sample Var:  350.3547842684863
+
+Q6
+Perarson's Correlation: 
+            price       age    milege
+price   1.000000 -0.963855 -0.030450
+age    -0.963855  1.000000  0.073385
+milege -0.030450  0.073385  1.000000
+
+Highest Correlation Pair: 
+('age', 'milege') with correlation:  0.07338527434462809
+Lowest Correlation Pait: 
+('price', 'age') with correlation:  -0.9638548887550746

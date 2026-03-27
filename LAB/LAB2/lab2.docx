@@ -1,0 +1,42 @@
+Q1
+a. we have read csv file using pandas library's function called read_csv.
+
+b. after reading i just used train_test_split function from sklearn (scikit learn) library and splited data into 10% - 90% with differnce of 10, for training and testing purpose. And all those files stored as test_{x}per.csv and train_{x}per.csv where x is rangin from 10 to 90 for each train and test both.
+
+c. To differnt regression hypothesis, i have used OLS method to find w0 and w1 using x_train and y_train from 10 differnt train splits like from 10 to 90 per and predicting y for x_test.
+this are losses for differnt splits
+Total loss (cost) 751558196.44 with train percentage 10
+Total loss (cost) 413812689.33 with train percentage 20
+Total loss (cost) 253097052.85 with train percentage 30
+Total loss (cost) 226738391.84 with train percentage 40
+Total loss (cost) 215724847.91 with train percentage 50
+Total loss (cost) 151469573.56 with train percentage 60
+Total loss (cost) 113353987.40 with train percentage 70
+Total loss (cost) 99660193.71 with train percentage 80
+Total loss (cost) 48843452.15 with train percentage 90
+
+d.
+(I) :- I have created two plots named TestRegressionLine.png and TrainRregressionLine.png, where TestRegressionLine.png stores all differnt regression lines formed from differnt - differnt splits which we have done previously.
+(vi) :-
+The slope (w₁) and intercept (w₀) values obtained from each training set were used to compute the predicted salaries on both training and test sets. The residuals, measured by the mean of squared residuals (RSS), generally decreased as the percentage of training data increased. This suggests that larger training samples allow the model to capture the underlying relationship more accurately.
+
+Separate plots of the coefficient of determination (R²) against the training sample percentage were created for both training and test datasets. The graph for the training set shows that the R² value increases with the amount of training data, illustrating a better model fit as more data is used. In contrast, the test R² values tend to be relatively stable, although minor fluctuations indicate potential variability in the test data; this may be due to sampling noise or slight overfitting at particular training percentages
+
+We derived the Pearson correlation coefficient (r) from the slope parameters of different hypotheses using the formula:
+r = w₁ * (σₓ / σᵧ).
+The plot of Pearson r versus training percentage shows that the value of r remains fairly consistent across the different splits. This consistency confirms that the underlying linear relationship between years of experience and salary is robust and not highly sensitive to the proportion of data used for training.
+
+Q2 :
+1. Model Parameters & Hypotheses:
+   - The OLS method provided consistent estimates of the intercept and slope across training splits.
+   - As training sample percentage increases, the model tends to fit the training data better, which is reflected in lower training RSS and higher training R² values.
+
+2. Prediction and Residual Metrics:
+   - The test RSS and test R² metrics across varying training splits reveal how well the model generalizes.
+   - Generally, as more data is used for training, the predictions improve and the overall error reduces.
+
+3. Pearson Correlation Coefficient:
+   - The Pearson r values computed from the slope parameters remain relatively stable over different training splits.
+   - This confirms that the linear relationship between YearsExperience and Salary is robust and not overly sensitive to the size of the training dataset.
+
+All plots and the metrics have been stored in the designated folder, and the results have been compiled in the Excel file 'OLS_Results.xlsx'.

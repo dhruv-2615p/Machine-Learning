@@ -1,0 +1,20 @@
+Results Analysis
+
+The experiments were conducted using three variants of Gradient Descent (GD): Batch GD, Stochastic GD, and Mini-batch GD, evaluated on the same 70/30 train-test split (which provided the best performance in terms of test mean RSS).
+
+Batch Gradient Descent (GD):
+The batch GD plot shows a smooth and steadily decreasing loss curve over epochs. This variant computes the gradient using the entire training set which leads to a stable yet relatively slower convergence. Although the learning progress is gradual, the method achieves low training RSS with little fluctuation.
+
+Stochastic Gradient Descent (SGD):
+The SGD plot exhibits a more oscillatory behavior. Because SGD updates the model parameters using a single training sample at each iteration, the training RSS shows high variance. Despite the initial rapid drop in loss, the fluctuations indicate less stability during convergence. This method may require additional techniques (such as learning rate decay) to smooth out the inherent noise.
+
+Mini-batch Gradient Descent:
+The mini-batch GD results fall between the other two methods. By updating parameters on small batches of data, the loss curve is smoother than SGD and converges faster compared to full batch GD. This variant provides a good compromise by combining computational efficiency and convergence stability. The training RSS declines rapidly at the beginning and then converges steadily, indicating that the chosen mini-batch size and hyperparameters are well balanced.
+
+Overall, the analysis of the training curves and final test RSS highlights that:
+
+Stability vs. Speed: Batch GD yields a very stable loss reduction but at the cost of slower convergence, while SGD converges more quickly initially but suffers from noise.
+Trade-off: Mini-batch GD achieves a balance, making it the most practical choice for the current dataset and problem as it combines the benefits of both batch and stochastic methods.
+Hyperparameter Sensitivity: The grid search process revealed that the chosen hyperparameters (learning rate and stopping criterion) significantly affect the convergence behavior and final performance. Fine-tuning further with a broader search window may lead to even better generalization.
+
+These insights support the conclusion that, in practical scenarios, mini-batch GD is often preferred because of its efficiency and robustness in handling large datasets and noisy gradient evaluations.

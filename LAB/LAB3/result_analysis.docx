@@ -1,0 +1,64 @@
+we first selected the best training–testing split based on the maximum test R² score from several random splits. The best split (e.g., Train = 70%, Test = 30%) was then used for detailed experiments that evaluated various gradient descent settings.
+
+Gradient Descent Experiments
+
+We ran gradient descent with the following two factors varied:
+
+θ Initialization Methods:
+
+Zeros: Both θ values initialized to 0.
+Random [0,1]: θ values drawn uniformly from the interval [0,1].
+Random [0,100]: θ values drawn uniformly from the interval [0,100].
+Learning Rates (α): We tested α values of 0.0001, 0.05, 0.1, 1, 10, 100, and 1000.
+
+For each combination, the gradient descent algorithm computed the model parameters (θ₀ and θ₁) based on minimizing the mean squared error. We then evaluated these models on the test set using the coefficient of determination (R²) and the mean RSS (Residual Sum of Squares).
+
+Key Observations:
+
+Convergence Behavior:
+Lower learning rates (e.g., 0.0001 and 0.05) required more iterations to converge, whereas very high learning rates (e.g., 100 and 1000) sometimes resulted in divergence or erratic parameter updates. Moderate values (e.g., 0.1 and 1) tended to display a good balance between speed of convergence and stability.
+
+Initialization Impact:
+The initialization strategy affected the convergence and final parameters. Models initialized with zeros generally converged steadily, while random initializations, especially from [0,100], sometimes resulted in larger parameter values that required more iterations or a more carefully tuned learning rate. In several cases, the random [0,1] initialization provided comparable R² scores to zeros, suggesting that when the feature scaling is moderate, both yield similar performance.
+
+Performance Metrics:
+Across the different experiments:
+
+The R² scores varied with learning rate and initialization. The best R² on the test set was observed for a combination (for example, using a learning rate of 0.1 with either zeros or random [0,1]) indicating that both convergence rate and proper initialization are critical.
+
+The mean-RSS followed a similar trend. Lower RSS values corresponded to the best performing models, with those achieving a high R² also exhibiting lower error in predictions.
+
+Graphical Analysis:
+The plots of regression lines over the test data clearly illustrate how different splits and parameter combinations affect model fit. Moreover, the plots for Train RSS versus Training Sample Percentage and R² versus Training Sample Percentage provide insights on the overfit/underfit tendencies when varying the proportion of training data.
+
+Parameter Estimates:
+
+OLS:
+OLS solves the regression problem in closed form. Its estimates for the intercept and slope (θ₀ and θ₁) are the exact minimizers of the squared error. In our experiments, the OLS estimates tend to be very consistent across training splits.
+
+GD (SGDRegressor):
+The GD‐based approach (using SGDRegressor or our custom gradient descent function) also finds parameters that minimize the squared error. With proper tuning of the learning rate and convergence criteria, the estimates obtained with GD are similar to those from OLS. However, slight differences may occur due to the iterative nature of GD and its sensitivity to initialization and learning rate.
+
+Performance Metrics (R² and Mean RSS):
+
+OLS:
+Given that OLS is the exact solution for linear regression, the R² scores and mean RSS values are generally very close to the global optimum. For each training–testing split, the OLS model provides a reliable baseline performance.
+
+GD:
+When the learning rate (α) and initialization are well chosen, GD can produce R² and mean RSS values nearly identical to OLS. In our experiments, some splits showed minor variations when using different θ-initializations or learning rate combinations. In cases of inadequate hyperparameter tuning, the GD model’s performance may deviate slightly from the OLS results.
+
+Convergence and Sensitivity:
+
+OLS:
+Being a closed-form solution, OLS does not involve iterative convergence. Hence, it is not sensitive to initialization or learning rate.
+
+GD:
+The GD approach is iterative. Its convergence depends on hyperparameter settings (learning rate, tolerance, maximum iterations) and initialization. As observed, different initialization strategies and a wide range of learning rates produce a variety of model parameters and performance. The best GD performance is achieved when these are tuned so that the iterative process converges to a solution close to the OLS estimates.
+
+Interpretation:
+
+On our data and across various training splits, the optimal OLS model sets a reference benchmark of performance.
+The GD-based method, when correctly tuned, can reach similar parameter values and predictive performance as OLS.
+The advantage of GD lies in its scalability when an analytical solution is infeasible (e.g., with very large datasets or non-linear models). However, on a simple linear regression problem like ours, OLS is both faster and more robust.
+Differences in the measured R² and mean RSS scores between the two methods highlight the importance of choosing appropriate hyperparameters for iterative algorithms.
+

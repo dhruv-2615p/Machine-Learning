@@ -1,0 +1,9 @@
+we have read the Iris.csv and normalize it's columns like, sepallength, sepalwidth, petallength and petalwidth.
+
+also we have splits into 80/20 train and test splits
+
+we applied Knn algorithm with weights uniform and distance. 
+
+we have made confusion metrix for all 3 classes Iris-setosa, Iris-versicolor, Iris-virginica.
+
+we used 5 different values of k like, 1, 6, 9, 10 and 11 and ploted each value of k vs accuracy.

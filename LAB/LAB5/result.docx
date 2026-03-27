@@ -1,0 +1,35 @@
+1. Data Splitting and Experimental Setup:
+The notebook begins by randomly splitting the diabetes dataset into four different ratios for training, validation, and testing: 50:10:40, 60:10:30, 70:10:20, and 80:10:10. This design enables the evaluation of how the amount of training data affects model performance. Each split is handled separately, and the corresponding training, validation, and test sets are extracted for subsequent experiments.
+
+2. Model Implementation:
+Two versions of logistic regression are implemented: one using Batch Gradient Descent (GD) and the other using Stochastic Gradient Descent (SGD). In both cases, the hypothesis is defined via the sigmoid function, and the cost is computed with binary cross-entropy. Model parameters (θ) are initialized to zeros. The notebook carefully avoids any in-built packages for parameter estimation, thereby offering a ground-up view of gradient-based optimization.
+
+3. Hyper-Parameter Tuning:
+For the GD and SGD implementations, a grid search is carried out over three hyperparameters:
+
+Learning Rate (α): Values provided were 0.0001 and 0.1.
+Convergence Threshold (ρ): Two choices (0.001 and 0.01) were considered. This parameter denotes the required tolerance in the change of parameter values between epochs.
+Epochs (T): The maximum numbers of iterations used were 50 and 100.
+For each data split, the grid search identifies the set of hyperparameters that minimizes the validation cost. The process shows how sensitive the model is to the choice of learning rate and convergence criteria.
+
+4. Performance Metrics:
+After training, the model’s performance is assessed using:
+
+Cost Function: Training and testing losses are computed, showing the quality of the fit.
+Accuracy: Both training and test accuracies are calculated using a threshold of 0.5 on the sigmoid output.
+The notebook documents these results for each data split. Generally, as the proportion of training data increases, training accuracy improves, and the test accuracy too may increase until a point. However, overly high training percentages could lead to overfitting, as hinted by trends in the cost values across splits.
+
+5. Graphical Analysis:
+Various plots are generated:
+
+Loss vs. Training/Test Samples: The evolution of the logistic cost on both training and test sets is plotted against the different training data percentages. These graphs help visualize how the quality of model fit changes as more data is used for training.
+Accuracy vs. Training/Test Samples: By plotting training and test accuracies for the different splits, one can observe the trend of performance improvement with an increased size of training data.
+Training Cost vs. Epochs: For selected splits (e.g., the 50% and 70% splits), the training cost over epochs is plotted for SGD. These plots highlight the convergence behavior and stability of the optimization process.
+A specific observation was made in the time-series cost plots: the labels (such as “Split 50” or “Split 60”) appear only when a legend is explicitly added using plt.legend(). Ensuring a legend is present improves the clarity of the plots.
+
+6. Overall Observations:
+
+Convergence Behavior: The cost history graphs illustrate that both GD and SGD converge smoothly within the defined epochs when the threshold (ρ) is met.
+Hyperparameter Effects: Models with a higher learning rate might converge faster but could be unstable if the threshold is not properly tuned. Conversely, a very low learning rate leads to slow convergence.
+Data Proportion Impact: Increasing the training percentage generally reduces both training and test losses and increases the accuracies. However, the improvements should be balanced with the risk of overfitting when validation and test sets become too small.
+Practical Implications: The analysis confirms the importance of performing grid search for hyperparameter tuning and evaluating models under various splits. It highlights that the performance of logistic regression using gradient descent methods is sensitive to the chosen hyperparameters as well as the amount of training data available.

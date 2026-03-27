@@ -1,0 +1,5 @@
+we have generated binary dataset with 300 observation and with 2 features, and splited dataset into 70/10/20 of train, validation and test split.
+
+we ran perceptron algorithm for different epoch like, 50, 100 and 150, and got maximum of accuracy of 0.95 in test and 0.97 in train for epoch 150
+
+we calculated confusion metric and precision and recall for each random splits and 3 values of epoch.

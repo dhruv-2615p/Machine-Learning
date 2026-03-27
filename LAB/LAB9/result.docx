@@ -1,0 +1,32 @@
+Plot Analysis:
+# The scatter plot displays regions with a higher concentration of pickup points as denser areas, while regions where points are more spread out indicate sparse areas. The normalized values help in comparing the spatial distribution uniformly. Dense clusters might indicate high demand zones (likely urban centers or busy intersections), whereas sparse areas may represent suburban or less active areas.
+
+DBSCAN:
+The K-distance graph is plotted to help determine the optimal epsilon, which is chosen as the value where there is a noticeable steep change. After applying DBSCAN with eps = eps and min_pts = 5, clusters indicate regions with a high density of pickup points. Points labeled as noise (-1) are considered outliers. Dense clusters likely represent high-demand taxi pickup areas.
+
+Based on the DBSCAN clustering, clusters with higher pickup counts indicate regions of high demand.
+For instance, if Cluster 1 has significantly more pickup points than Cluster 2, that suggests that the geographic area corresponding to Cluster 1 has a higher density of taxi pickups, likely representing a busy urban center.
+
+On the other hand, pickup points labeled as noise (-1) represent outliers where the density of pickups is very low.
+Such points might occur in suburban or less active regions. The K-distance graph helped in determining the optimal epsilon, ensuring that the clusters capture the majority of dense points while isolating scattered pickups as noise.
+
+Q2.
+
+The code computed the number of patients whose highest membership value was ≤ 0.5 during clustering. This group represents cases in which the assignment is ambiguous (i.e. none of the clusters is clearly dominant). For example, if the result was:
+
+Number of patients with uncertain clustering: 15
+
+then about 15 patients did not strongly match any single risk group.
+
+Average Clinical Parameters
+The code then computed the average values of clinical parameters ("Glucose", "BMI", and "BloodPressure") for both groups:
+
+Uncertain clustering group: These patients have lower membership values. Their averages might show, for instance, slightly lower or less distinctive scores that make it hard to clearly classify them.
+Certain clustering group (highest membership ≥ 0.8): These patients have strong affinity to one cluster, suggesting a clear risk grouping.
+For example, the outputs could be:
+
+Uncertain group averages:
+Glucose: 0.45, BMI: 0.50, BloodPressure: 0.42
+
+Certain group averages:
+Glucose: 0.60, BMI: 0.65, BloodPressure: 0.55

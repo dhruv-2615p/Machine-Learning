@@ -1,0 +1,21 @@
+The final clustering with optimal parameters:
+    - minpts: 5
+    - epsilon: 3.5
+
+yielded a silhouette score of 0.3578
+
+Observations from the output:
+• The number of clusters (excluding noise) is equal to: 5
+• The noise points (cluster = -1) are colored in black.
+• The scatter plot shows that customers are grouped based on annual income and spending score. The clusters are quite distinct, indicating that DBSCAN has successfully separated dense regions in the dataset.
+
+Note: These clusters help in identifying different customer segments, for example, high-income high-spending vs. low-income low-spending groups.
+
+Analysis:
+1. Single Linkage: This method tends to form clusters by connecting the nearest points, which may result in elongated or chain-like clusters. Its sensitivity to noise can cause clusters to merge if points are relatively close.
+
+2. Complete Linkage: This method uses the maximum distance between points in two clusters, generally resulting in more compact and spherical clusters. It tends to be more robust in separating well-defined groups.
+
+3. Centroid Linkage: Clusters are merged based on the distance between their centroids.This can sometimes cause atypical clusters if the centroids do not accurately represent the actual spread of the points.
+
+In the context of the Mall Customers dataset, these three methods segment the customer base differently. The scatter plots show how each strategy groups customers based on Annual Income and Spending Score. Depending on the business insights desired, one may prefer a particular linkage criterion. Single linkage may merge clusters due to noise; complete linkage often yields clear separations; and centroid linkage offers a balance but might merge clusters if centroids are close.
